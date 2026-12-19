@@ -1,6 +1,12 @@
 import streamlit as st
 from datetime import date, timedelta
 from src.graph import build_travel_graph
+import os
+
+
+for key in ["GEMINI_API_KEY", "SERPAPI_KEY", "USE_MOCK_DATA"]:
+  if key in st.secrets and not os.getenv(key):
+    os.environ[key] = str(st.secrets[key])
 
 st.set_page_config(page_title="Multi-Agent Travel Planner", page_icon="✈️", layout="wide")
 
