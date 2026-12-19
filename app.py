@@ -8,6 +8,12 @@ for key in ["GEMINI_API_KEY", "SERPAPI_KEY", "USE_MOCK_DATA"]:
   if key in st.secrets and not os.getenv(key):
     os.environ[key] = str(st.secrets[key])
 
+st.sidebar.caption(
+    f"Gemini key loaded: {bool(os.getenv('GEMINI_API_KEY'))} | "
+    f"SerpAPI key loaded: {bool(os.getenv('SERPAPI_KEY'))} | "
+    f"USE_MOCK_DATA: {os.getenv('USE_MOCK_DATA')}"
+)
+
 st.set_page_config(page_title="Multi-Agent Travel Planner", page_icon="✈️", layout="wide")
 
 st.title("✈️ Multi-Agent Travel Planner")
